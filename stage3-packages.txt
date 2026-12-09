@@ -18,6 +18,8 @@ patch
 util-linux
 e2fsprogs
 kmod
+wireless-regdb
+intel-wifi-firmware
 sysvinit
 openrc
 eudev

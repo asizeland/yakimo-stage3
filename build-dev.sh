@@ -52,7 +52,7 @@ trap 'exit 1' INT TERM
 as_root true
 rm -f "$TEMP_IMAGE"
 truncate -s "$SIZE" "$TEMP_IMAGE"
-mkfs.ext4 -F -L yakimo-root "$TEMP_IMAGE"
+mkfs.ext4 -F -L soupos-root "$TEMP_IMAGE"
 as_root mount -o loop "$TEMP_IMAGE" "$MOUNT_DIR"
 MOUNTED=1
 
@@ -69,10 +69,10 @@ as_root mkdir -p "$MOUNT_DIR/var/lib/pkg/build" "$MOUNT_DIR/var/lib/pkg/cache" \
     "$MOUNT_DIR/var/cache/pkg/sources" "$MOUNT_DIR/var/cache/pkg/index"
 as_root chmod 1777 "$MOUNT_DIR/tmp" "$MOUNT_DIR/var/tmp"
 
-printf 'yakimo-dev\n' | as_root tee "$MOUNT_DIR/etc/hostname" >/dev/null
+printf 'soupos-dev\n' | as_root tee "$MOUNT_DIR/etc/hostname" >/dev/null
 as_root tee "$MOUNT_DIR/etc/hosts" >/dev/null <<'EOF'
-127.0.0.1 localhost yakimo-dev
-::1 localhost yakimo-dev
+127.0.0.1 localhost soupos-dev
+::1 localhost soupos-dev
 EOF
 as_root tee "$MOUNT_DIR/etc/fstab" >/dev/null <<'EOF'
 /dev/vda / ext4 rw,relatime 0 1

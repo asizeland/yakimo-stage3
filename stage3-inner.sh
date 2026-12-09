@@ -35,10 +35,10 @@ for manifest in /src/ports/*/*/pkg-meta.toml; do
     cp "$manifest" "$ROOT/var/lib/pkg/recipes/$name/pkg-meta.toml"
 done
 
-printf 'yakimo\n' > "$ROOT/etc/hostname"
+printf 'soupos\n' > "$ROOT/etc/hostname"
 cat > "$ROOT/etc/hosts" <<'EOF'
-127.0.0.1 localhost yakimo
-::1 localhost yakimo
+127.0.0.1 localhost soupos
+::1 localhost soupos
 EOF
 cat > "$ROOT/etc/fstab" <<'EOF'
 # Set the real root UUID before booting, for example:
@@ -88,6 +88,8 @@ MAIN_REV=$(git -c safe.directory='*' -C /src rev-parse HEAD 2>/dev/null || echo 
 PORTS_REV=$(git -c safe.directory='*' -C /src/ports rev-parse HEAD 2>/dev/null || echo unknown)
 {
     printf 'version = "0.1.0"\n'
+    printf 'distribution = "SoupOS"\n'
+    printf 'package_manager = "Yakimo"\n'
     printf 'architecture = "x86_64"\n'
     printf 'yakimo_revision = "%s"\n' "$MAIN_REV"
     printf 'ports_revision = "%s"\n' "$PORTS_REV"
